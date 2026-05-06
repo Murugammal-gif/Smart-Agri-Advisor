@@ -1,0 +1,217 @@
+Aloevera
+Alternaria_D
+Amla
+Amruthaballi
+Anthracnose
+Aphids_Disease
+Apple___Apple_scab
+Apple___Black_rot
+Apple___Cedar_apple_rust
+Apple___healthy
+Arali
+Astma_weed
+Athracnose
+Bacterial Canker
+Bacterial Leaf Spot
+Bacterialblight
+Badipala
+Balloon_Vine
+Bamboo
+Beans
+Betel
+Bhrami
+Black Measles
+Black Rot
+Blank Canker
+Blast
+Blight
+Blotch
+Blueberry___healthy
+Botrytis Leaf Blight
+Bringaraja
+Brownspot
+Bulb Rot
+Bulb_blight-D
+Carica_Insect_Hole
+Caricature
+Cassava___bacterial_blight
+Cassava___brown_streak_disease
+Cassava___green_mottle
+Cassava___healthy
+Cassava___mosaic_disease
+Castor
+Caterpillar-P
+Catharanthus
+Cercospora Leaf Spot
+Chakte
+Cherry_(including_sour)___Powdery_mildew
+Cherry_(including_sour)___healthy
+Chilly
+Citron lime (herelikai)
+Coffee
+Common rue(naagdalli)
+Common_Rust
+Coriender
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+Corn_(maize)___Common_rust_
+Corn_(maize)___Northern_Leaf_Blight
+Corn_(maize)___healthy
+Curry
+Cutting Weevil
+Die Back
+Diplodia Rot
+Doddpathre
+Downy mildew
+Drumstick
+Dry_Leaf
+Ekka
+Eucalyptus
+Fusarium-D
+Gall Midge
+Ganigale
+Ganike
+Gasagase
+Ginger
+Globe Amarnath
+Grape___Black_rot
+Grape___Esca_(Black_Measles)
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot)
+Grape___healthy
+Gray_Leaf_Spot
+Guava
+Healthy Leaf
+Healthy leaves
+Healthy_Leaf
+Healthy_Leaf_Rose
+Henna
+Hibiscus
+Honge
+Insect Pest Disease
+Insulin
+Iris yellow virus_augment
+Isariopsis Leaf Spot
+Jackfruit
+Jasmine
+Kambajala
+Kasambruga
+Kohlrabi
+Lantana
+Leaf Spot Disease
+Leaf spot on Leaves
+Leaf spot on fruit
+Leaf_Spot
+Lemon
+Lemongrass
+Malabar_Nut
+Malabar_Spinach
+Mango
+Marigold
+Mealy Bug
+Mint
+Mosaic
+Mosaic Virus Disease
+Neem
+Nelavembu
+Nerale
+Nooni
+Onion
+Orange___Haunglongbing_(Citrus_greening)
+Padri
+Palak(Spinach)
+Papaya
+Parijatha
+Pea
+Peach___Bacterial_spot
+Peach___healthy
+Pepper
+Pepper,_bell___Bacterial_spot
+Pepper,_bell___healthy
+Pest_Damage
+Pomoegranate
+Potato___Early_blight
+Potato___Late_blight
+Potato___healthy
+Powdery Mildew
+Pumpkin
+Purple blotch
+Raddish
+Raspberry___healthy
+RedRot
+Rose
+Rose_Rust
+Rose_sawfly_Rose_slug
+Rust
+Sampige
+Sapota
+Seethaashoka
+Seethapala
+Sooty Mould
+Soybean___healthy
+Spinach1
+Squash___Powdery_mildew
+Strawberry___Leaf_scorch
+Strawberry___healthy
+Tamarind
+Taro
+Tecoma
+Thumbe
+Tomato
+Tomato___Bacterial_spot
+Tomato___Early_blight
+Tomato___Late_blight
+Tomato___Leaf_Mold
+Tomato___Septoria_leaf_spot
+Tomato___Spider_mites Two-spotted_spider_mite
+Tomato___Target_Spot
+Tomato___Tomato_Yellow_Leaf_Curl_Virus
+Tomato___Tomato_mosaic_virus
+Tomato___healthy
+Tulsi
+Tungro
+Turmeric
+Virosis-D
+White Mold Disease
+Wilt Disease
+Xanthomonas Leaf Blight
+Yellow
+Yellow_Necrotic_Spots_Holes
+Yellowing
+algal_spot
+ashoka
+bacterial_blight
+brown_blight
+camphor
+cordana
+curl_virus
+early_leaf_spot
+early_leaf_spot_1
+early_rust_1
+fussarium_wilt
+gray_blight
+gumosis
+healthy
+healthy_leaf_1
+helopeltis
+images
+kamakasturi
+kepala
+labels
+late leaf spot
+late_leaf_spot_1
+leaf crinckle
+leaf miner
+miner_img_xml
+multiple
+npy_images
+nutrition deficiency
+nutrition_deficiency_1
+onion1
+pestalotiopsis
+red rust
+red_spot
+rust_1
+rust_xml_image
+sigatoka
+stemphylium Leaf Blight
+unhealthy
+yellow mosaic

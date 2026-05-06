@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agri Advisor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f4c2e, #1a7f4b);
+            min-height: 100vh;
+            color: #1f2937;
+        }
+
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #166534;
+        }
+
+        .logo span {
+            color: #4ade80;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .upload-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .upload-icon {
+            font-size: 4.5rem;
+            color: #4ade80;
+            margin-bottom: 15px;
+        }
+
+        .btn-select {
+            display: inline-block;
+            background: #166534;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 15px 0;
+        }
+
+        .btn-select:hover {
+            background: #1e7f4b;
+            transform: translateY(-3px);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        #prev {
+            max-width: 100%;
+            max-height: 280px;
+            margin: 20px auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .btn-analyze {
+            background: #4ade80;
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn-analyze:hover {
+            background: #22c55e;
+            transform: translateY(-3px);
+        }
+
+        /* Result Card */
+        .result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .result-card h3 {
+            color: #166534;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item span {
+            color: #64748b;
+        }
+
+        .tamil-box {
+            background: #f0fdf4;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #4ade80;
+        }
+
+        .voice-btn {
+            padding: 16px 32px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255,87,34,0.3);
+            transition: 0.3s;
+        }
+
+        .voice-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">🌱 Smart <span>Agri</span></div>
+        <div>
+            <a href="/login" style="margin:0 15px; color:#166534; text-decoration:none; font-weight:500;">Login</a>
+            <a href="/register" style="padding:10px 22px; background:#4ade80; color:white; border-radius:50px; text-decoration:none; font-weight:600;">Get Started</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <h1 style="text-align:center; color:white; margin-bottom:30px; font-size:2.2rem;">
+            உங்கள் பயிருக்கு உடனடி ஆலோசனை 🌾
+        </h1>
+
+        <!-- Upload Section -->
+        <div class="upload-card">
+            <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <h2>இலை புகைப்படம் பதிவேற்றவும்</h2>
+            <p style="color:#64748b; margin:10px 0 25px;">நோய் கண்டறிய AI உதவும்</p>
+            
+            <form action="/predict" method="POST" enctype="multipart/form-data" onsubmit="return predictHandler(event)">
+                <label for="file" class="btn-select">
+                    <i class="fas fa-image"></i> புகைப்படம் தேர்வு செய்யவும்
+                </label>
+                <input type="file" id="file" name="file" accept="image/*" required onchange="preview(this)">
+                
+                <img id="prev" alt="Preview">
+                
+                <button type="submit" class="btn-analyze">
+                    <i class="fas fa-search"></i> பரிசோதனை செய்யவும்
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Section -->
+        <div id="res" class="result-card">
+            <h3><i class="fas fa-clipboard-check"></i> பரிசோதனை அறிக்கை</h3>
+            
+            <div class="result-item"><span>பயிர் :</span> <strong id="crop">---</strong></div>
+            <div class="result-item"><span>நோய் :</span> <strong id="disease">---</strong></div>
+            <div class="result-item"><span>நம்பிக்கை :</span> <strong id="conf">---</strong></div>
+            
+            <div class="tamil-box">
+                <div class="result-item"><span>🌡️ வானிலை :</span> <strong id="weather">---</strong></div>
+                <div class="result-item"><span>💰 சந்தை விலை :</span> <strong id="market">---</strong></div>
+                <div class="result-item"><span>🚿 நீர்ப்பாசனம் :</span> <strong id="irrigation">---</strong></div>
+                
+                <p id="tamil" style="margin:15px 0; color:#166534; font-weight:600; line-height:1.6;"></p>
+                <p id="fert" style="color:#c62828; font-weight:600;"></p>
+            </div>
+
+            <div style="margin-top:20px;">
+                <strong><i class="fas fa-volume-up"></i> குரல் ஆலோசனை :</strong>
+                <audio id="aud" controls style="width:100%; margin-top:10px;"></audio>
+            </div>
+        </div>
+
+        <!-- Voice Input -->
+        <div style="text-align:center; margin:35px 0;">
+            <button onclick="startVoiceInput()" class="voice-btn">
+                🎤 குரல் மூலம் கேளுங்கள்
+            </button>
+        </div>
+    </div>
+
+    <script>
+    function preview(input){
+        if(input.files && input.files[0]){
+            var reader = new FileReader();
+            reader.onload = function(e){
+                var img = document.getElementById('prev');
+                img.src = e.target.result;
+                img.style.display = 'block';
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function startVoiceInput(){
+        if (!('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)){
+            alert("Voice input support இல்லை. Chrome browser-ஐ பயன்படுத்தவும்.");
+            return;
+        }
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = 'ta-IN';
+        recognition.onresult = function(event){
+            const spoken = event.results[0][0].transcript;
+            alert("நீங்கள் சொன்னது: " + spoken);
+            // Later connect to backend voice endpoint
+        };
+        recognition.start();
+    }
+
+    function predictHandler(e){
+        e.preventDefault();
+        var formData = new FormData(e.target);
+        var resDiv = document.getElementById('res');
+        resDiv.style.display = 'block';
+        
+        fetch('/predict', {method:'POST', body:formData})
+        .then(r => r.json())
+        .then(data => {
+            document.getElementById('crop').innerText = data.crop || '-';
+            document.getElementById('disease').innerText = data.disease || '-';
+            document.getElementById('conf').innerText = (data.confidence || '-') + '%';
+            document.getElementById('tamil').innerText = data.tamil_text || '';
+            document.getElementById('fert').innerText = data.fertilizer || '';
+            document.getElementById('weather').innerText = `${data.temp || ''} ${data.weather_desc || ''}`;
+            document.getElementById('market').innerText = data.market_price || '-';
+            document.getElementById('irrigation').innerText = data.irrigation || '-';
+            
+            if(data.audio){
+                document.getElementById('aud').src = data.audio;
+                document.getElementById('aud').play();
+            }
+        })
+        .catch(err => {
+            alert("Error: " + err);
+        });
+    }
+    </script>
+</body>
+</html>

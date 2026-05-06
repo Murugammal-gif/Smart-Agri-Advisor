@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Agri Advisor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f4c2e, #1a7f4b);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main-container {
+            display: flex;
+            width: 1000px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+        .illustration {
+            flex: 1;
+            background: linear-gradient(180deg, #f59e0b, #dc2626);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+        .illustration img {
+            width: 100%;
+            max-width: 340px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .save-me {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.5);
+        }
+        .register-panel {
+            flex: 1;
+            padding: 50px 40px;
+        }
+        .logo h1 { 
+            color: #166534; 
+            font-size: 2.5rem; 
+            text-align: center; 
+        }
+        .logo span { color: #4ade80; }
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+        .btn-register {
+            width: 100%;
+            padding: 16px;
+            background: #4ade80;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="illustration">
+            <div class="save-me">SAVE ME 🌱</div>
+            <img src="/static/dry plant.webp" alt="Dry Plant">
+        </div>
+
+        <div class="register-panel">
+            <div class="logo">
+                <h1>Smart <span>Agri</span> Advisor</h1>
+            </div>
+            <h2 style="text-align:center; margin:30px 0;">Create Account</h2>
+            
+            <form action="/register" method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                <button type="submit" class="btn-register">Register Now</button>
+            </form>
+
+            <p style="text-align:center; margin-top:25px;">
+                Already have an account? <a href="/login" style="color:#166534; font-weight:600;">Login</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

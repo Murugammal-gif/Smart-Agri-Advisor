@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Agri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f4c2e, #1a7f4b);
+            min-height: 100vh;
+        }
+        .header {
+            background: rgba(255,255,255,0.95);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 2rem; font-weight: 700; color: #166534; }
+        .upload-card {
+            background: white;
+            margin: 30px auto;
+            max-width: 1100px;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        input[type="file"] { display: none; }
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: 600;
+        }
+        .btn-upload { background: #166534; color: white; }
+        .btn-analyze { background: #4ade80; color: white; }
+        #prev { max-width: 380px; margin: 20px auto; border-radius: 15px; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+
+        .result-card {
+            background: white;
+            margin: 20px auto;
+            max-width: 1100px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            display: none;
+        }
+        .result-item { padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">🌱 Smart <span>Agri</span> Advisor
+        </div>
+        <div>
+            <span style="margin-right:20px;">👨‍🌾 {{ username|default('Farmer') }}</span>
+            <a href="/logout"><button class="btn" style="background:#ef4444;color:white;">Logout</button></a>
+        </div>
+    </div>
+
+    <div class="upload-card">
+        <div class="upload-icon" style="font-size:4.5rem;color:#4ade80;margin-bottom:10px;">📸</div>
+        <h2>இலை புகைப்படம் பதிவேற்றவும்</h2>
+        <p style="color:#64748b; margin:15px 0 25px;">AI உடனடியாக நோய் கண்டுபிடிக்கும்</p>
+        
+        <form id="uploadForm" enctype="multipart/form-data">
+            <label for="fileInput" class="btn btn-upload">
+                <i class="fas fa-image"></i> புகைப்படம் தேர்வு செய்யவும்
+            </label>
+            <input type="file" id="fileInput" name="file" accept="image/*" onchange="preview(this)" required>
+            
+            <img id="prev" alt="Preview">
+            
+            <button type="button" onclick="uploadImage()" class="btn btn-analyze">
+                <i class="fas fa-search"></i> பரிசோதனை செய்யவும்
+            </button>
+        </form>
+    </div>
+
+    <div id="res" class="result-card">
+        <h3><i class="fas fa-clipboard-check"></i> பரிசோதனை அறிக்கை</h3>
+        
+        <div class="result-item"><strong>பயிர் :</strong> <span id="crop">-</span></div>
+        <div class="result-item"><strong>நோய் :</strong> <span id="disease">-</span></div>
+        <div class="result-item"><strong>நம்பிக்கை :</strong> <span id="confidence">-</span></div>
+        
+        <div class="result-item"><strong>🌡️ வானிலை :</strong> <span id="weather">-</span></div>
+        <div class="result-item"><strong>💰 சந்தை விலை :</strong> <span id="market">-</span></div>
+        <div class="result-item"><strong>🚿 நீர்ப்பாசனம் :</strong> <span id="irrigation">-</span></div>
+        
+        <div style="background:#f0fdf4; padding:20px; border-radius:12px; margin:20px 0;">
+            <p id="tamil_text" style="font-size:1.1rem; line-height:1.7;"></p>
+            <p id="fertilizer" style="color:#c62828; font-weight:600; margin-top:12px;"></p>
+        </div>
+
+        <div>
+            <strong>🔊 குரல் ஆலோசனை :</strong><br>
+            <audio id="aud" controls autoplay style="width:100%; margin-top:12px;"></audio>
+        </div>
+    </div>
+
+<script>
+function preview(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('prev').src = e.target.result;
+            document.getElementById('prev').style.display = 'block';
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function uploadImage() {
+    var formData = new FormData(document.getElementById('uploadForm'));
+    document.getElementById('res').style.display = 'block';
+
+    fetch('/predict', {
+        method: 'POST',
+        body: formData
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.error) {
+            alert(data.error);
+            return;
+        }
+
+        // Fill Results
+        document.getElementById('crop').innerText = data.crop || '-';
+        document.getElementById('disease').innerText = data.disease || '-';
+        document.getElementById('confidence').innerText = data.confidence || '-';
+        document.getElementById('tamil_text').innerText = data.tamil_text || '';
+        document.getElementById('fertilizer').innerText = data.fertilizer || '';
+        document.getElementById('weather').innerText = `${data.temp || ''} ${data.weather_desc || ''}`;
+        document.getElementById('market').innerText = data.market_price || '-';
+        document.getElementById('irrigation').innerText = data.irrigation || '-';
+
+        // Voice Fix - Small delay + error handling
+        if (data.audio) {
+            const audio = document.getElementById('aud');
+            audio.src = data.audio;
+            
+            // Small delay to ensure file is ready
+            setTimeout(() => {
+                audio.play().catch(e => console.log("Audio play error:", e));
+            }, 800);
+        }
+    })
+    .catch(err => alert("Error: " + err));
+}
+</script>
+</body>
+</html>
